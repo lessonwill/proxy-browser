@@ -31,7 +31,17 @@ $writer.Dispose()
 $g.Dispose()
 $bitmap.Dispose()
 # Keep Chromium binaries, GPU fallbacks, ICU and notices. Only ship UI locales we support.
-Get-ChildItem -LiteralPath $Runtime -File | Where-Object { $_.Extension -ne ".log" } | Copy-Item -Destination $portable
+# Copy only the pinned Windows runtime, including the upstream license notices.
+$runtimeFiles=@(
+    'chrome_100_percent.pak','chrome_200_percent.pak','d3dcompiler_47.dll',
+    'dxcompiler.dll','dxil.dll','electron.exe','ffmpeg.dll','icudtl.dat',
+    'LICENSE','LICENSES.chromium.html','resources.pak','snapshot_blob.bin',
+    'v8_context_snapshot.bin','version','vk_swiftshader_icd.json','vk_swiftshader.dll','vulkan-1.dll'
+)
+foreach($file in $runtimeFiles){
+    Copy-Item -LiteralPath (Join-Path $Runtime $file) -Destination $portable
+}
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'THIRD-PARTY-NOTICES.md') -Destination $portable
 $locales=Join-Path $portable 'locales'
 [IO.Directory]::CreateDirectory($locales) | Out-Null
 foreach($language in @('en-US','zh-CN')){
