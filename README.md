@@ -100,7 +100,7 @@ For the portable build alone, run `.\build.ps1 -Out release-portable -PortableOn
 
 ### License
 
-Personal Proxy Browser is distributed under the [MIT License](LICENSE). Copyright © 2026 lessonwill.
+Personal Proxy Browser is distributed under the [MIT License](LICENSE). Copyright © 2026 lessonwill. Starting with v1.0.1, both Windows packages include `LICENSE-ProxyBrowser.txt` in the portable `App` folder or the installed `Application` folder.
 
 ### Third-party notices
 
@@ -202,7 +202,7 @@ dotnet tool install wix --version 4.0.6 --tool-path .\build-tools\wix --allow-ro
 
 ### 项目许可
 
-Personal Proxy Browser 采用 [MIT 许可证](LICENSE) 发布。版权所有 © 2026 lessonwill。
+Personal Proxy Browser 采用 [MIT 许可证](LICENSE) 发布。版权所有 © 2026 lessonwill。自 v1.0.1 起，便携版的 `App` 目录和安装版的 `Application` 目录都包含项目许可证 `LICENSE-ProxyBrowser.txt`。
 
 ### 第三方许可
 

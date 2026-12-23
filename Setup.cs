@@ -7,7 +7,7 @@ using System.Windows.Forms;
 using Microsoft.Win32;
 using System.Threading;
 [assembly: AssemblyTitle("Personal Proxy Browser Setup")]
-[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.0.1.0")]
 class Setup {
  const string Name="Personal Proxy Browser", AppFile="ProxyBrowser.exe";
  const string Key=@"Software\Microsoft\Windows\CurrentVersion\Uninstall\PersonalProxyBrowser";
@@ -60,7 +60,7 @@ class Setup {
    if(!File.Exists(Path.Combine(dest,AppFile))||!File.Exists(Path.Combine(dest,@"resources\app\main.js")))throw new InvalidDataException();
  }
  static void Install(bool test,bool fail){
-   if(!test&&!Ask("为当前 Windows 用户安装或更新 Personal Proxy Browser 1.0.0？请先关闭已安装的版本。"))return;
+   if(!test&&!Ask("为当前 Windows 用户安装或更新 Personal Proxy Browser 1.0.1？请先关闭已安装的版本。"))return;
    Directory.CreateDirectory(Base);
    var id=Guid.NewGuid().ToString("N");
    var stage=Path.Combine(Base,"staging-"+id);
@@ -81,7 +81,7 @@ class Setup {
      File.Copy(Me,helper);
      Link(Start);if(Ask("创建桌面快捷方式？"))Link(Desktop);
      using(var key=Registry.CurrentUser.CreateSubKey(Key)){
-       key.SetValue("DisplayName",Name);key.SetValue("DisplayVersion","1.0.0");
+       key.SetValue("DisplayName",Name);key.SetValue("DisplayVersion","1.0.1");
        key.SetValue("DisplayIcon",Path.Combine(Bin,AppFile));key.SetValue("UninstallString","\""+helper+"\" /uninstall");
      }
    }catch{

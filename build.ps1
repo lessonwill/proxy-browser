@@ -51,7 +51,7 @@ foreach($language in @('en-US','zh-CN')){
 $exe=Join-Path $portable 'ProxyBrowser.exe'
 Rename-Item -LiteralPath (Join-Path $portable 'electron.exe') -NewName 'ProxyBrowser.exe'
 $editor=Join-Path $PSScriptRoot 'build-tools\node_modules\rcedit\bin\rcedit-x64.exe'
-& $editor $exe --set-icon $ico --set-version-string ProductName 'Personal Proxy Browser' --set-version-string FileDescription 'Personal Proxy Browser' --set-version-string OriginalFilename 'ProxyBrowser.exe' --set-file-version 1.0.0 --set-product-version 1.0.0
+& $editor $exe --set-icon $ico --set-version-string ProductName 'Personal Proxy Browser' --set-version-string FileDescription 'Personal Proxy Browser' --set-version-string OriginalFilename 'ProxyBrowser.exe' --set-file-version 1.0.1 --set-product-version 1.0.1
 if($LASTEXITCODE){throw 'Failed to write EXE resources'}
 $program=Join-Path $portable 'resources\app'
 [IO.Directory]::CreateDirectory($program) | Out-Null
