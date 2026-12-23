@@ -1,0 +1,25 @@
+#tabs .tab.identity-tab{position:relative}
+.identity-tab::after{content:"";position:absolute;bottom:0;left:9px;right:9px;height:3px;background:var(--identity);border-radius:5px;pointer-events:none}
+#navigation #identity,.identity-mark,.identity-options,.identity-row,#tools .identity-choice{display:flex;align-items:center}
+#navigation #identity{flex:0 1 auto;gap:5px;min-width:30px;max-width:140px;height:26px;font-size:12px;padding:0 10px;color:var(--ink);border-radius:14px;background:color-mix(in srgb,var(--identity) 13%,var(--paper))}
+#navigation #identity:hover{background:color-mix(in srgb,var(--identity) 21%,var(--paper))}
+.identity-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.identity-mark{flex:none;color:var(--identity)}
+.dark .identity-mark{color:color-mix(in srgb,var(--identity),white 35%)}
+.identity-mark svg,.identity-options svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;margin:0}
+#tools .identity-choice{flex:1;min-width:0;gap:10px;height:42px;padding:6px 10px;color:var(--ink);font-size:14px}
+#tools .identity-choice[disabled]{background:var(--soft);opacity:1}
+#tools .identity-choice small{margin-left:auto;flex:none}
+.identity-row{gap:4px;border-bottom:1px solid var(--line)}
+#tools .identity-row>button:not(.identity-choice){border:none;background:transparent;color:var(--blue);font-size:13px;padding:7px 9px;flex:none}
+#tools .identity-row>button:not(.identity-choice):hover{background:var(--soft)}
+#tools .identity-options{gap:6px;flex-wrap:wrap;padding:2px}
+#tools .identity-options button{display:grid;place-items:center;border:none;border-radius:50%;color:var(--ink);background:var(--soft);width:33px;height:33px;padding:0}
+#tools .identity-options button:hover{filter:brightness(.91)}
+#tools .identity-options button[aria-pressed=true]{outline:2px solid var(--blue);outline-offset:2px}
+#tools .swatch::before{content:"";width:23px;height:23px;border-radius:50%;background:var(--choice)}
+.identity-actions{margin-top:12px;padding-top:8px;border-top:1px solid var(--line)}
+.identity-row>span{flex:1;overflow-wrap:anywhere}
+#tools .identity-actions button{font-size:13px;color:var(--blue);border:none;background:transparent;padding:6px}
+#tools .identity-actions button:hover{background:var(--soft)}
+@media(max-width:990px){#navigation #identity{max-width:90px;padding:0 7px}}

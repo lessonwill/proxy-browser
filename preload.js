@@ -1,0 +1,46 @@
+const { contextBridge, ipcRenderer } = require('electron');
+contextBridge.exposeInMainWorld('browserAPI', {
+  siteInfo:()=>ipcRenderer.invoke('site-info'),
+  openPrivate:()=>ipcRenderer.invoke('private'),
+  tabMenu:id=>ipcRenderer.invoke('tab-menu',id),
+  reorder:value=>ipcRenderer.invoke('reorder',value),
+  find:value=>ipcRenderer.invoke('find',value),
+  theme:value=>ipcRenderer.invoke('theme',value),
+  menu:()=>ipcRenderer.invoke('menu'),
+  chromeHeight:value=>ipcRenderer.invoke('chrome-height',value),
+  overlay:value=>ipcRenderer.invoke('overlay',value),
+  action:(name,value)=>ipcRenderer.invoke('action',{name,value}),
+  state: () => ipcRenderer.invoke('state'),
+  openManager: kind => ipcRenderer.invoke('open-manager', kind),
+  zoom: action => ipcRenderer.invoke('zoom', action),
+  searchHistory: query => ipcRenderer.invoke('search-history', query),
+  deleteHistory: url => ipcRenderer.invoke('delete-history', url),
+  clearHistory: () => ipcRenderer.invoke('clear-history'),
+  historyDropdown: bottom => ipcRenderer.invoke('history-dropdown', bottom),
+  pauseDownload:id=>ipcRenderer.invoke('pause-download',id),
+  cancelDownload: id => ipcRenderer.invoke('cancel-download', id),
+  revealDownload: id => ipcRenderer.invoke('reveal-download', id),
+  clearDownloads: () => ipcRenderer.invoke('clear-downloads'),
+  setSidebar: visible => ipcRenderer.invoke('set-sidebar', visible),
+  newTab: url => ipcRenderer.invoke('new-tab', url),
+  activateTab: id => ipcRenderer.invoke('activate-tab', id),
+  closeTab: id => ipcRenderer.invoke('close-tab', id),
+  saveBookmark: value => ipcRenderer.invoke('save-bookmark', value),
+  deleteBookmark: id => ipcRenderer.invoke('delete-bookmark', id),
+  savePassword: value => ipcRenderer.invoke('save-password', value),
+  confirmPassword: id => ipcRenderer.invoke('confirm-password', id),
+  dismissPassword: () => ipcRenderer.invoke('dismiss-password'),
+  deletePassword: id => ipcRenderer.invoke('delete-password', id),
+  fillPassword: id => ipcRenderer.invoke('fill-password', id),
+  navigate: value => ipcRenderer.invoke('navigate', value),
+  back: () => ipcRenderer.invoke('back'),
+  forward: () => ipcRenderer.invoke('forward'),
+  reload: () => ipcRenderer.invoke('reload'),
+  applyProxy: value => ipcRenderer.invoke('apply-proxy', value),
+  checkProxy: value => ipcRenderer.invoke('check-proxy', value),
+  onStatus: callback => {
+    const listener = (_event, value) => callback(value);
+    ipcRenderer.on('status', listener);
+    return () => ipcRenderer.removeListener('status', listener);
+  }
+});

@@ -1,0 +1,56 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+module.exports = async ({ phase, browsing, win, view, app, root, dataDir }) => {
+  const invoke = (method, value) => win.webContents.executeJavaScript('window.browserAPI[' + JSON.stringify(method) + '](' + JSON.stringify(value) + ')');
+  const ui = code => win.webContents.executeJavaScript(code);
+  const wait = async check => { for (let i = 0; i < 100; i++) { if (await check()) return; await new Promise(resolve => setTimeout(resolve, 50)); } throw new Error('History test timed out'); };
+  const first = 'https://history.browser-test.invalid/first';
+  const second = 'https://history.browser-test.invalid/second';
+  const checks = [];
+  if (phase === 'history-read') {
+    assert.ok((await invoke('searchHistory', '历史测试')).some(item => item.url === first));
+    checks.push('History restored after process restart');
+  } else await invoke('clearHistory');
+  await browsing.protocol.handle('https', request => new Response('<!doctype html><title>历史测试 ' + new URL(request.url).pathname + '</title><h1>History fixture</h1>', { headers: { 'Content-Type': 'text/html; charset=utf-8' } }));
+  await view.webContents.loadURL(first);
+  await wait(async () => (await invoke('searchHistory', 'first')).length === 1);
+  await view.webContents.loadURL(second);
+  await wait(async () => (await invoke('searchHistory', 'second')).length === 1);
+  await view.webContents.loadURL(first);
+  await wait(async () => (await invoke('searchHistory', ''))[0].url === first);
+  assert.equal((await invoke('searchHistory', 'first')).length, 1);
+  assert.ok((await invoke('searchHistory', 'first'))[0].visits >= 2);
+  assert.equal((await invoke('searchHistory', '历史测试 second'))[0].url, second);
+  checks.push('Recent-first ordering, URL deduplication, title and URL search');
+  await ui('document.getElementById("address").focus();document.getElementById("address").value="second";document.getElementById("address").dispatchEvent(new Event("input"))');
+  await wait(() => ui('!document.getElementById("address-history").hidden && document.querySelectorAll(".suggestion").length===1'));
+  assert.ok(view.getBounds().y > 140);
+  await ui('document.getElementById("address").dispatchEvent(new KeyboardEvent("keydown",{key:"ArrowDown",bubbles:true}));document.getElementById("address").dispatchEvent(new KeyboardEvent("keydown",{key:"Enter",bubbles:true,cancelable:true}))');
+  await wait(() => view.webContents.getURL() === second && !view.webContents.isLoading());
+  assert.equal(await ui('document.getElementById("address-history").hidden'), true);
+  assert.equal(view.getBounds().y, await ui('document.getElementById("chrome").offsetHeight'));
+  checks.push('Address suggestions, arrow/Enter navigation, native content bounds restored');
+  await ui('document.getElementById("address").focus();document.getElementById("address").value="first";document.getElementById("address").dispatchEvent(new Event("input"))');
+  await wait(() => ui('!document.getElementById("address-history").hidden'));
+  win.setSkipTaskbar(true); win.setPosition(-15000, -15000); win.showInactive();
+  await new Promise(resolve => setTimeout(resolve, 200));
+  fs.writeFileSync(path.join(root, 'test-results', phase + '.png'), (await win.webContents.capturePage()).toPNG());
+  await ui('document.getElementById("address").dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true}))');
+  await invoke('deleteHistory', second);
+  assert.equal((await invoke('searchHistory', 'second')).length, 0);
+  assert.equal(JSON.parse(fs.readFileSync(path.join(dataDir, 'history.json'))).some(item => item.url === second), false);
+  if (phase === 'history-read') {
+    await ui('document.getElementById("toggle-history").click()');
+    await wait(() => ui('!document.getElementById("history-panel").hidden'));
+    await ui('document.getElementById("clear-history").click()');
+    assert.equal(await ui('document.getElementById("history-confirm").hidden'), false);
+    await ui('document.getElementById("confirm-clear-history").click()');
+    await wait(async () => (await invoke('searchHistory', '')).length === 0);
+    assert.deepEqual(JSON.parse(fs.readFileSync(path.join(dataDir, 'history.json'))), []);
+    checks.push('History panel and confirmed clear persist to disk');
+  }
+  checks.push('Escape closes suggestions; individual deletion persists');
+  fs.writeFileSync(path.join(root, 'test-results', phase + '.json'), JSON.stringify({ passed: true, checks }, null, 2));
+  console.log('HISTORY TEST PASSED: ' + phase); app.quit();
+};

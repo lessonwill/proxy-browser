@@ -1,0 +1,44 @@
+# Dependencies and caches
+node_modules/
+.electron-cache/
+.npm-cache/
+.env
+.env.*
+.npmrc
+
+# Browser sessions, profile data, backups and local test output
+user-data/
+Data/
+Partitions/
+profiles/
+test-*/
+backup*/
+*.bak*
+*.tmp
+*.log
+*.sqlite*
+*.db*
+*.pem
+*.key
+*.pfx
+*.json
+!package.json
+!package-lock.json
+
+# Builds and downloads
+/release*/
+/build-*/
+/dist/
+/out/
+!/build-tools/
+*.exe
+*.zip
+*.7z
+*.asar
+*.msi
+*.dmp
+*.crash
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
