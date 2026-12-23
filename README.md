@@ -1,6 +1,6 @@
 # Personal Proxy Browser
 
-**Windows x64 · Electron 44.4.5** &nbsp; | &nbsp; [English](#english) · [简体中文](#简体中文) · [Releases](https://github.com/lessonwill/proxy-browser/releases/latest)
+**Windows x64 · Electron 44.4.5** · [MIT](LICENSE) &nbsp; | &nbsp; [English](#english) · [简体中文](#简体中文) · [Releases](https://github.com/lessonwill/proxy-browser/releases/latest)
 
 ## English
 
@@ -98,9 +98,13 @@ dotnet tool install wix --version 4.0.6 --tool-path .\build-tools\wix --allow-ro
 
 For the portable build alone, run `.\build.ps1 -Out release-portable -PortableOnly`. See [test notes](TEST-REPORT.md) for isolated test scenarios. Use fresh copies for testing. Automatic app updates are not configured. Download updates from GitHub Releases.
 
+### License
+
+Personal Proxy Browser is distributed under the [MIT License](LICENSE). Copyright © 2026 lessonwill.
+
 ### Third-party notices
 
-The Windows packages include Electron’s MIT license and copyright notice in `LICENSE`, Chromium notices in `LICENSES.chromium.html`, and the PDF library notices. See the [license index](THIRD-PARTY-NOTICES.md) for locations. These licenses cover their respective components. This repository does not currently specify a license for its own source code.
+The Windows packages include Electron’s MIT license and copyright notice in `LICENSE`, Chromium notices in `LICENSES.chromium.html`, and the PDF library notices. See the [license index](THIRD-PARTY-NOTICES.md) for locations. These licenses cover their respective components.
 
 ## 简体中文
 
@@ -196,6 +200,10 @@ dotnet tool install wix --version 4.0.6 --tool-path .\build-tools\wix --allow-ro
 
 只制作便携版可运行 `.\build.ps1 -Out release-portable -PortableOnly`。测试范围见[测试记录](TEST-REPORT.md)。请使用单独的副本进行测试。
 
+### 项目许可
+
+Personal Proxy Browser 采用 [MIT 许可证](LICENSE) 发布。版权所有 © 2026 lessonwill。
+
 ### 第三方许可
 
-发行包内的 `LICENSE` 保留 Electron 的 MIT 许可及版权声明，`LICENSES.chromium.html` 包含 Chromium 及随附组件的声明。PDF 相关依赖的许可位置见[第三方许可索引](THIRD-PARTY-NOTICES.md)。这些许可分别适用于对应组件。本项目自有源码目前没有指定许可证。
+发行包内的 `LICENSE` 保留 Electron 的 MIT 许可及版权声明，`LICENSES.chromium.html` 包含 Chromium 及随附组件的声明。PDF 相关依赖的许可位置见[第三方许可索引](THIRD-PARTY-NOTICES.md)。这些许可分别适用于对应组件。

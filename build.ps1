@@ -42,6 +42,7 @@ foreach($file in $runtimeFiles){
     Copy-Item -LiteralPath (Join-Path $Runtime $file) -Destination $portable
 }
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'THIRD-PARTY-NOTICES.md') -Destination $portable
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'LICENSE') -Destination (Join-Path $portable 'LICENSE-ProxyBrowser.txt')
 $locales=Join-Path $portable 'locales'
 [IO.Directory]::CreateDirectory($locales) | Out-Null
 foreach($language in @('en-US','zh-CN')){
